@@ -96,7 +96,7 @@ select.sel{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px s
 .fr{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.fr:first-child{border-top:0}
 .fl{width:48px;flex:none;color:var(--sub);font-size:13px;padding-top:7px}.fc{flex:1;min-width:0}
 .fc .sel{margin:0;width:auto;flex:1;min-width:140px}.now .fr .fc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.fc textarea{min-height:56px}.fc .row{gap:6px}
-@media(max-width:520px){.fr{flex-direction:column;gap:6px}.fl{padding-top:0}}
+@media(max-width:520px){.fr{flex-direction:column;gap:6px}.fr>.fc{align-self:stretch;width:100%}.fl{padding-top:0}}
 .cps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;align-items:center}.cps .sel.cs{min-width:0;width:100%;padding:7px 10px;font-size:13px;min-height:36px}.cps .seg{justify-self:start}
 label.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;padding:0 4px}label.chk input{accent-color:var(--accent);width:16px;height:16px}
 .cps2{display:grid;gap:6px}.cps2 .sel.cs{width:auto;justify-self:start;min-width:160px;padding:7px 10px;font-size:13px;min-height:36px}
