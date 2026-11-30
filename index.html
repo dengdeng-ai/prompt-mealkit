@@ -723,8 +723,8 @@ grid.addEventListener('click',e=>{const f=e.target.closest('.fav');if(f){const b
 const c=e.target.closest('.chip');if(c){copy(c.dataset.t+', ',c);if(c.dataset.n){REC=[[c.dataset.n,c.dataset.t],...REC.filter(x=>x[1]!==c.dataset.t)].slice(0,20);sv('pt-recent',REC)}return}
 const a=e.target.closest('.add');if(a&&a.dataset.t){const t=a.dataset.t;picked=picked.includes(t)?picked.filter(x=>x!==t):[...picked,t];renderGrid();renderBar()}});
 q.addEventListener('input',renderGrid);
-document.getElementById('qbtn').addEventListener('click',()=>{q.hidden=!q.hidden;if(!q.hidden)q.focus();else if(q.value){q.value='';renderGrid()}});
-q.addEventListener('blur',()=>{if(!q.value)q.hidden=true});
+document.getElementById('qbtn').addEventListener('mousedown',e=>e.preventDefault());document.getElementById('qbtn').addEventListener('click',()=>{q.hidden=!q.hidden;if(!q.hidden)q.focus();else if(q.value){q.value='';renderGrid()}});
+q.addEventListener('blur',()=>{setTimeout(()=>{if(!q.value&&document.activeElement!==q)q.hidden=true},150)});q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';q.hidden=true;renderGrid()}});
 const nm={},NMD={};for(const k in D)for(const [g,items] of D[k])for(const [a,t] of items){nm[t]=a;(NMD[a]=NMD[a]||new Set()).add(t)}
 const lab=t=>{const a=nm[t];if(!a)return t.split(', ')[0];return NMD[a]&&NMD[a].size>1&&!t.includes(', ')?a+' · '+t:a};
 
