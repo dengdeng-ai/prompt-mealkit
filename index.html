@@ -601,7 +601,7 @@ else if(t.id==='mclr'){M=[]}
 else if(t.dataset.gdel){M=M.filter(x=>x.g!==t.dataset.gdel)}
 else if(t.dataset.del){M.splice(+t.dataset.del,1)}
 else return;sv('pt-mine',M);renderMine()});
-let OP=ld('pt-open',{});
+let OP={};
 grid.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.grp'))return;const i=+d.dataset.g,a=OP[cur]||[0];OP[cur]=d.open?[...new Set([...a,i])]:a.filter(x=>x!==i);sv('pt-open',OP)},true);
 const renderFav=()=>{const sec=(t,l)=>`<section class="grp"><h2 class="fh">${t}<span>${l.length}</span></h2>${l.length?`<div class="grid">${l.map(card).join('')}</div>`:''}</section>`;grid.innerHTML=sec('즐겨찾기',FAV)+sec('최근 사용',REC)+(REC.length?'<div class="row"><button class="btn" id="rclr">최근 기록 지우기</button></div>':'')};
 grid.addEventListener('click',e=>{if(e.target.id==='rclr'){REC=[];sv('pt-recent',REC);renderGrid()}});
