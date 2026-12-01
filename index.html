@@ -470,8 +470,8 @@ let picked=[];
 const toast=m=>{let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';document.body.appendChild(d)}const br=document.querySelector('.bar.show');d.style.bottom=(br?br.offsetHeight+16:24)+'px';d.textContent=m;d.classList.add('on');clearTimeout(d.__t);d.__t=setTimeout(()=>d.classList.remove('on'),1400)};
 const copy=async(t,el)=>{toast('복사됨');try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
 if(el){el.classList.add('done');const c=el.querySelector('code'),o=c.textContent;c.textContent='복사됨';setTimeout(()=>{c.textContent=o;el.classList.remove('done')},900)}};
-const NAV=[['만들기',['에셋']],['템플릿',['상황','커플','다인','매혹','성격','표정 세트','의상 세트']],['태그',['베이스','구도','장소','시간','자세','표정','외형','의상','무드']],['캐릭터',['캐릭터']],['즐겨찾기',['즐겨찾기']],['보관함',['내 태그']]];
-const LAST=ld('pt-last',{});
+const NAV=[['만들기',['에셋']],['태그',['베이스','구도','장소','시간','자세','표정','표정 세트','외형','의상','의상 세트','무드']],['캐릭터',['캐릭터']],['즐겨찾기',['즐겨찾기']],['보관함',['내 태그']]];
+const LAST=ld('pt-last',{});if(!NAV.some(n=>n[1].includes(cur)))cur='에셋';for(const k in LAST)if(!NAV.some(n=>n[0]===k&&n[1].includes(LAST[k])))delete LAST[k];
 const renderTabs=()=>{const top=NAV.find(n=>n[1].includes(cur));
 tabsEl.innerHTML=`<div class="tabrow">${NAV.map(([n,ks])=>`<button class="tab" role="tab" aria-selected="${n===top[0]}" data-k="${esc(LAST[n]&&ks.includes(LAST[n])?LAST[n]:ks[0])}">${esc(n)}</button>`).join('')}</div>${top[1].length>1?`<div class="subrow">${top[1].map(k=>`<button class="sub" aria-pressed="${k===cur}" data-k="${esc(k)}">${esc({'상황':'일상','매혹':'수위'}[k]||k)}</button>`).join('')}</div>`:''}`};
 let A=ld('pt-asset',{sex:'1boy, solo',ch:''});if(A.fr==='portrait, close-up')A.fr='portrait';if(!['close-up','portrait','upper body','cowboy shot','full body','wide shot'].includes(A.fr))A.fr='upper body';for(const k of ['ag','dr','gz'])A[k]=Array.isArray(A[k])?A[k]:(A[k]?[A[k]]:[]);A.lo=true;
